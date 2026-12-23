@@ -39,8 +39,8 @@ Reference project: `../todo_organizer_2` (the TODO organizer), which got its And
 ## Phase 5: Finish
 - Done: tested in both languages on the emulator (Android 14), also minified like the release build; `README.md`,
   `CLAUDE.md` and `android/README.md` are up to date.
-- Open: create the release key (`android/signing/`, see `android/README.md`), build the signed APK and test it on a
-  device against the real server.
+- Done: version 1.2.0 is signed with the same release key as the shopping list app (`android/signing/`, gitignored).
+- Open: test it on a device against the real server.
 
 ## Left out of version 1
 - Offline use, Play Store, widgets, notifications.
