@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
+import com.tfassbender.checklist.data.AppSettings
 import com.tfassbender.checklist.data.KeystoreTokenCipher
 import com.tfassbender.checklist.data.SessionStore
 import okhttp3.OkHttpClient
@@ -19,6 +20,8 @@ class AppContainer(context: Context) {
         .readTimeout(20, TimeUnit.SECONDS)
         .apply { if (BuildConfig.DEBUG) addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC)) }
         .build()
+
+    val settings = AppSettings(context)
 
     val sessionStore = SessionStore(context.dataStore, KeystoreTokenCipher())
 }

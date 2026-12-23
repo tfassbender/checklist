@@ -34,7 +34,7 @@ Reference project: `../todo_organizer_2` (the TODO organizer), which got its And
 - **Overview:** active/inactive lists with progress, search, create, delete, activate/deactivate.
 - **List:** check items, notes, reset; edit mode to rename the list and add, edit, delete or drag items. Checking an item activates an inactive list.
 - **Behavior:** checkmarks show instantly and roll back on errors; data reloads on resume and pull-to-refresh.
-- **Theme and account:** light/dark following the system, in the web app's colors; log out here or on all devices.
+- **Theme and account:** light/dark following the system or chosen in the settings, in the web app's colors; log out here or on all devices.
 
 ## Phase 5: Finish
 - Done: tested in both languages on the emulator (Android 14), also minified like the release build; `README.md`,

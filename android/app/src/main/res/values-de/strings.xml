@@ -32,6 +32,14 @@
     <string name="account_logout_all">Auf allen Geräten abmelden</string>
     <string name="account_logout_all_message">Du musst dich danach auf allen deinen Geräten neu anmelden, auch auf diesem.</string>
 
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_like_device">Wie das Gerät</string>
+    <string name="settings_light">Hell</string>
+    <string name="settings_dark">Dunkel</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_done">Fertig</string>
+
     <string name="overview_title">Listen von %1$s</string>
     <string name="overview_title_ending_with_s">Listen von %1$s</string>
     <string name="overview_search">Listen durchsuchen</string>

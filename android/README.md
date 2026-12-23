@@ -45,7 +45,8 @@ for these local hosts in debug builds; the release build talks HTTPS only.
 ## Texts
 
 English is in `res/values/strings.xml`, German in `res/values-de/strings.xml`; `lintDebug` reports missing
-translations. The app follows the language of the device, Android 13+ also has a language setting per app.
+translations. The app follows the language of the device; on Android 13+ it can be changed in the app's settings (or the system's
+language setting per app, it is the same). Theme and language are applied by Android itself, see `AppSettings`.
 Server errors are translated by their `code` (`ErrorCode` in the backend), as in the web app: a new code needs a text
 `error_<code>` in both files and an entry in `ErrorTexts.kt` (tests in the backend and the app check this).
 

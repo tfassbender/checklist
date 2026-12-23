@@ -20,7 +20,7 @@ import com.tfassbender.checklist.R
 import com.tfassbender.checklist.data.Session
 
 @Composable
-fun AccountMenu(session: Session, onLogout: () -> Unit, onLogoutAll: () -> Unit) {
+fun AccountMenu(session: Session, onOpenSettings: () -> Unit, onLogout: () -> Unit, onLogoutAll: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     var confirmLogoutAll by rememberSaveable { mutableStateOf(false) }
 
@@ -32,6 +32,7 @@ fun AccountMenu(session: Session, onLogout: () -> Unit, onLogoutAll: () -> Unit)
                 Text(session.serverUrl, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             HorizontalDivider()
+            DropdownMenuItem(text = { Text(stringResource(R.string.settings_title)) }, onClick = { open = false; onOpenSettings() })
             DropdownMenuItem(text = { Text(stringResource(R.string.account_logout)) }, onClick = { open = false; onLogout() })
             DropdownMenuItem(text = { Text(stringResource(R.string.account_logout_all)) }, onClick = { open = false; confirmLogoutAll = true })
         }

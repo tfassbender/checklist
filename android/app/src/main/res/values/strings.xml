@@ -35,6 +35,14 @@
     <string name="account_logout_all">Log out on all devices</string>
     <string name="account_logout_all_message">You will have to log in again on all your devices, including this one.</string>
 
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_like_device">Like the device</string>
+    <string name="settings_light">Light</string>
+    <string name="settings_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_done">Done</string>
+
     <string name="overview_title">%1$s\'s Lists</string>
     <string name="overview_title_ending_with_s">%1$s\' Lists</string>
     <string name="overview_search">Search lists</string>

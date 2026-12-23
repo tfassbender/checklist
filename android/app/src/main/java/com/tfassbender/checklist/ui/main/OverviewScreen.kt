@@ -62,7 +62,7 @@ import com.tfassbender.checklist.ui.theme.success
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OverviewScreen(session: Session, account: SessionViewModel, onOpen: (String) -> Unit) {
+fun OverviewScreen(session: Session, account: SessionViewModel, onOpen: (String) -> Unit, onOpenSettings: () -> Unit) {
     val vm = viewModel(key = "overview|${session.id}") { OverviewViewModel(session) { account.sessionExpired(session) } }
     // also runs when the user comes back from a list
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.reload() }
@@ -94,7 +94,7 @@ fun OverviewScreen(session: Session, account: SessionViewModel, onOpen: (String)
                         searching = !searching
                         query = ""
                     }
-                    AccountMenu(session, account::logout, onLogoutAll = { account.logoutAll { vm.message = it } })
+                    AccountMenu(session, onOpenSettings, account::logout, onLogoutAll = { account.logoutAll { vm.message = it } })
                 },
             )
         },

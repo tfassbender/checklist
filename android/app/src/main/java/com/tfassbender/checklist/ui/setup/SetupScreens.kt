@@ -82,7 +82,7 @@ fun LoadingScreen() {
 }
 
 @Composable
-fun SetupScreen(state: SessionState.Setup, onConnect: (String) -> Unit, onCancel: () -> Unit) {
+fun SetupScreen(state: SessionState.Setup, onConnect: (String) -> Unit, onCancel: () -> Unit, onOpenSettings: () -> Unit) {
     var url by rememberSaveable { mutableStateOf(state.url) }
     CenteredForm(stringResource(R.string.setup_subtitle)) {
         Message(state.error, MaterialTheme.colorScheme.error)
@@ -97,11 +97,12 @@ fun SetupScreen(state: SessionState.Setup, onConnect: (String) -> Unit, onCancel
             BackHandler(onBack = onCancel)
             TextButton(onClick = onCancel, enabled = !state.busy) { Text(stringResource(R.string.common_cancel)) }
         }
+        TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.settings_title)) }
     }
 }
 
 @Composable
-fun LoginScreen(state: SessionState.Login, account: SessionViewModel) {
+fun LoginScreen(state: SessionState.Login, account: SessionViewModel, onOpenSettings: () -> Unit) {
     var registering by rememberSaveable { mutableStateOf(false) }
     var username by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -145,5 +146,6 @@ fun LoginScreen(state: SessionState.Login, account: SessionViewModel) {
         )
         Text(state.serverUrl, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = account::changeServer, enabled = !state.busy) { Text(stringResource(R.string.setup_change_server)) }
+        TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.settings_title)) }
     }
 }
