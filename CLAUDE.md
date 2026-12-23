@@ -105,6 +105,7 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 - Drag-and-drop reordering using @dnd-kit
 - Dark/light mode with system preference detection
 - Mobile-first responsive design with Tailwind CSS
+- Routes are handled in the browser; `FrontendRoutes` in the backend serves `index.html` for every path that isn't `/api`, `/q` or a file
 - i18n with `react-i18next`: never hard-code visible texts, add every key to `en.json` and `de.json` (the build checks the keys). A new `ErrorCode` of the backend needs a text in both files (`ErrorCodeTranslationTest`)
 - `services/session.ts` stores the login and renews the token when it is older than a day
 
