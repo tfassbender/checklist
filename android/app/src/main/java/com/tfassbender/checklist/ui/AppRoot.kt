@@ -1,6 +1,12 @@
 package com.tfassbender.checklist.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -22,11 +28,14 @@ fun AppRoot(container: AppContainer) {
 
     ChecklistTheme {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            when (val state = account.state) {
-                SessionState.Starting -> LoadingScreen()
-                is SessionState.Setup -> SetupScreen(state, account::connect, account::cancelSetup)
-                is SessionState.Login -> LoginScreen(state, account)
-                is SessionState.Ready -> MainScreen(state.session, account)
+            // in landscape the camera or the navigation bar may be at the side
+            Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+                when (val state = account.state) {
+                    SessionState.Starting -> LoadingScreen()
+                    is SessionState.Setup -> SetupScreen(state, account::connect, account::cancelSetup)
+                    is SessionState.Login -> LoginScreen(state, account)
+                    is SessionState.Ready -> MainScreen(state.session, account)
+                }
             }
         }
     }

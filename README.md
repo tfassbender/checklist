@@ -1,12 +1,14 @@
 # Checklist Application
 
-A mobile-optimized web application for managing checklists with a Quarkus (Java) backend and React (TypeScript) frontend.
+A mobile-optimized web application for managing checklists with a Quarkus (Java) backend and React (TypeScript) frontend,
+and a native Android app for the same server.
 
 ## Tech Stack
 
 - **Backend**: Quarkus 3.17 (Java 21)
 - **Frontend**: React 18 + TypeScript + Vite
 - **Styling**: Tailwind CSS
+- **Android app**: Kotlin + Jetpack Compose, see [android/README.md](android/README.md)
 - **Authentication**: JWT
 - **Storage**: File-based (JSON)
 
@@ -100,7 +102,7 @@ checklist/
 ├── src/main/java/          # Java backend code
 ├── src/main/resources/     # Backend resources & configs
 ├── frontend/               # React frontend
-├── android/                # Android app (separate Gradle build, in progress)
+├── android/                # Android app (separate Gradle build)
 ├── doc/                    # Plans
 ├── data/                   # File-based storage (gitignored)
 └── build.gradle.kts        # Gradle build configuration
@@ -121,6 +123,8 @@ checklist/
 | PUT | `/api/lists/{id}` | Update list name/notes |
 | DELETE | `/api/lists/{id}` | Delete list |
 | POST | `/api/lists/{id}/reset` | Uncheck all items |
+| PUT | `/api/lists/{id}/activate` | Activate list |
+| PUT | `/api/lists/{id}/deactivate` | Deactivate list and uncheck all items |
 | POST | `/api/lists/{id}/items` | Add item |
 | PUT | `/api/lists/{id}/items/{itemId}` | Update item |
 | DELETE | `/api/lists/{id}/items/{itemId}` | Delete item |

@@ -1,6 +1,6 @@
 # Android app for Checklist
 
-Reference project: `../todo_editor_quarkus` (the TODO organizer), which got its Android app the same way.
+Reference project: `../todo_organizer_2` (the TODO organizer), which got its Android app the same way.
 
 **Approach:** a native Kotlin + Compose app in `android/`, as a separate Gradle build using the existing REST API. Online only, English and German. The backend gets long-lived app logins, error codes and some hardening.
 
@@ -23,22 +23,24 @@ Reference project: `../todo_editor_quarkus` (the TODO organizer), which got its 
 - Follow the browser language, fall back to English; a switch in the account menu (header) and on the login page saves the choice in `localStorage`.
 - Translate server errors by `code`. Add "Log out on all devices" to the account menu.
 
-## Phase 3: App foundation
-- Done: the project structure in `android/` (Gradle setup, release signing, HTTPS-only release config, icon, `strings.xml` in both languages) with a placeholder screen.
+## Phase 3: App foundation (done)
+- The project structure in `android/` (Gradle setup, release signing, HTTPS-only release config, icon, `strings.xml` in both languages) with a placeholder screen.
 - Copy from the reference: `TokenCipher` (token encrypted via the Android Keystore), `ApiResult`, manual DI.
 - Adapt `SessionStore` and `SessionViewModel`: server address → login/register → ready. The login survives restarts, and the token is renewed on start and resume by the same rules as in the web app; only a 401 returns to the login.
 - Write `ChecklistApi` (OkHttp + kotlinx.serialization), tested with MockWebServer.
 - **i18n from the start:** `values/strings.xml` (English) and `values-de/strings.xml`, following the device language; Android 13+ also offers a language setting per app. The reference has hard-coded English texts, so those are replaced when copying.
 
-## Phase 4: App screens (same features as the web app)
+## Phase 4: App screens (same features as the web app) (done)
 - **Overview:** active/inactive lists with progress, search, create, delete, activate/deactivate.
 - **List:** check items, notes, reset; edit mode to rename the list and add, edit, delete or drag items. Checking an item activates an inactive list.
 - **Behavior:** checkmarks show instantly and roll back on errors; data reloads on resume and pull-to-refresh.
 - **Theme and account:** light/dark following the system, in the web app's colors; log out here or on all devices.
 
 ## Phase 5: Finish
-- Test in both languages on emulator and device against the dev server (port 4715), then build a signed APK.
-- Update `README.md` and `CLAUDE.md`; add `android/README.md`.
+- Done: tested in both languages on the emulator (Android 14), also minified like the release build; `README.md`,
+  `CLAUDE.md` and `android/README.md` are up to date.
+- Open: create the release key (`android/signing/`, see `android/README.md`), build the signed APK and test it on a
+  device against the real server.
 
 ## Left out of version 1
 - Offline use, Play Store, widgets, notifications.

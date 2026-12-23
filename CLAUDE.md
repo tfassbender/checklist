@@ -106,14 +106,17 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 - Dark/light mode with system preference detection
 - Mobile-first responsive design with Tailwind CSS
 - Routes are handled in the browser; `SpaResource` in the backend serves `index.html` for every path that isn't below `/api` or a file
-- i18n with `react-i18next`: never hard-code visible texts, add every key to `en.json` and `de.json` (the build checks the keys). A new `ErrorCode` of the backend needs a text in both files (`ErrorCodeTranslationTest`)
+- i18n with `react-i18next`: never hard-code visible texts, add every key to `en.json` and `de.json` (the build checks the keys). A new `ErrorCode` of the backend needs a text in both files and in the Android app (`ErrorCodeTranslationTest`)
 - `services/session.ts` stores the login and renews the token when it is older than a day
 
 ### Android App
 
 `android/` is a separate Gradle build (Kotlin, Compose) and a second client of the same REST API, see
-`android/README.md`. So far only the project structure exists; the plan is in `doc/android-app-plan.md`.
+`android/README.md` (commands, structure, how changes and the login work). It has the same features as the web app, so
+a change of the API or a new feature usually concerns both clients.
 The version in `gradle.properties` is shared by server and app.
+- Never hard-code visible texts: every text goes into `values/strings.xml` and `values-de/strings.xml`
+- Tests: `./gradlew testDebugUnitTest lintDebug` in `android/`
 
 ### Changing data
 
