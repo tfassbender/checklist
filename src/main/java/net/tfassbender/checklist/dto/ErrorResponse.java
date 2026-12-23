@@ -1,4 +1,6 @@
 package net.tfassbender.checklist.dto;
 
-public record ErrorResponse(String message, int status) {
+import net.tfassbender.checklist.error.ErrorCode;
+
+public record ErrorResponse(String message, int status, ErrorCode code) {
 }

@@ -1,72 +1,84 @@
 import { createContext, useState, useEffect, ReactNode, useCallback } from 'react'
 import { AuthResponse } from '../types'
 import * as api from '../services/api'
+import {
+  clearSession,
+  renewSessionIfOld,
+  restoreSession,
+  saveSession,
+} from '../services/session'
 
 interface AuthContextType {
   isAuthenticated: boolean
   isLoading: boolean
+  /** The server rejected the token, so the user has to log in again. */
+  sessionExpired: boolean
   username: string | null
   login: (username: string, password: string) => Promise<void>
   register: (username: string, password: string) => Promise<void>
   logout: () => void
+  logoutAll: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-const TOKEN_KEY = 'checklist-token'
-const USERNAME_KEY = 'checklist-username'
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [sessionExpired, setSessionExpired] = useState(false)
   const [username, setUsername] = useState<string | null>(null)
 
-  useEffect(() => {
-    const token = localStorage.getItem(TOKEN_KEY)
-    const storedUsername = localStorage.getItem(USERNAME_KEY)
-    if (token && storedUsername) {
-      api.setAuthToken(token)
-      setIsAuthenticated(true)
-      setUsername(storedUsername)
-    }
-    setIsLoading(false)
+  const logout = useCallback(() => {
+    clearSession()
+    setUsername(null)
   }, [])
 
+  useEffect(() => {
+    api.setUnauthorizedHandler(() => {
+      logout()
+      setSessionExpired(true)
+    })
+    setUsername(restoreSession())
+    setIsLoading(false)
+    renewSessionIfOld()
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') renewSessionIfOld()
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    return () =>
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }, [logout])
+
   const handleAuthSuccess = useCallback((response: AuthResponse) => {
-    localStorage.setItem(TOKEN_KEY, response.token)
-    localStorage.setItem(USERNAME_KEY, response.username)
-    api.setAuthToken(response.token)
-    setIsAuthenticated(true)
+    saveSession(response)
+    setSessionExpired(false)
     setUsername(response.username)
   }, [])
 
   const login = useCallback(async (username: string, password: string) => {
-    const response = await api.login({ username, password })
-    handleAuthSuccess(response)
+    handleAuthSuccess(await api.login({ username, password }))
   }, [handleAuthSuccess])
 
   const register = useCallback(async (username: string, password: string) => {
-    const response = await api.register({ username, password })
-    handleAuthSuccess(response)
+    handleAuthSuccess(await api.register({ username, password }))
   }, [handleAuthSuccess])
 
-  const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY)
-    localStorage.removeItem(USERNAME_KEY)
-    api.setAuthToken(null)
-    setIsAuthenticated(false)
-    setUsername(null)
-  }, [])
+  const logoutAll = useCallback(async () => {
+    await api.logoutAll()
+    logout()
+  }, [logout])
 
   return (
     <AuthContext.Provider
       value={{
-        isAuthenticated,
+        isAuthenticated: username !== null,
         isLoading,
+        sessionExpired,
         username,
         login,
         register,
         logout,
+        logoutAll,
       }}
     >
       {children}

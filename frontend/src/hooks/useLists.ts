@@ -5,7 +5,7 @@ import * as api from '../services/api'
 export function useLists() {
   const [lists, setLists] = useState<CheckListSummary[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<unknown>(null)
 
   const fetchLists = useCallback(async () => {
     try {
@@ -14,7 +14,7 @@ export function useLists() {
       const data = await api.getLists()
       setLists(data)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch lists')
+      setError(err)
     } finally {
       setIsLoading(false)
     }
@@ -58,7 +58,7 @@ export function useLists() {
 export function useList(id: string | undefined) {
   const [list, setList] = useState<CheckList | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<unknown>(null)
 
   const fetchList = useCallback(async () => {
     if (!id) return
@@ -68,7 +68,7 @@ export function useList(id: string | undefined) {
       const data = await api.getList(id)
       setList(data)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch list')
+      setError(err)
     } finally {
       setIsLoading(false)
     }

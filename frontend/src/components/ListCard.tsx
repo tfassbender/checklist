@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { CheckListSummary } from '../types'
 
@@ -8,6 +9,7 @@ interface ListCardProps {
 }
 
 export default function ListCard({ list, onDelete, onToggleActive }: ListCardProps) {
+  const { t } = useTranslation()
   const isComplete = list.itemCount > 0 && list.checkedCount === list.itemCount
   const progressPercent =
     list.itemCount > 0 ? (list.checkedCount / list.itemCount) * 100 : 0
@@ -36,7 +38,7 @@ export default function ListCard({ list, onDelete, onToggleActive }: ListCardPro
             <h3 className="font-medium text-lg break-words pr-2 flex-1 min-w-0">{list.name}</h3>
             {!list.active && (
               <span className="text-xs px-2 py-0.5 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex-shrink-0 whitespace-nowrap">
-                Inactive
+                {t('list.inactive')}
               </span>
             )}
           </div>
@@ -47,14 +49,12 @@ export default function ListCard({ list, onDelete, onToggleActive }: ListCardPro
         <div className="text-sm text-gray-600 dark:text-gray-400">
           {list.active ? (
             list.itemCount === 0
-              ? 'No items'
-              : `${list.checkedCount}/${list.itemCount} done`
+              ? t('list.noItems')
+              : t('list.done', { checked: list.checkedCount, total: list.itemCount })
           ) : (
             list.itemCount === 0
-              ? 'No items'
-              : list.itemCount === 1
-              ? '1 item'
-              : `${list.itemCount} items`
+              ? t('list.noItems')
+              : t('list.itemCount', { count: list.itemCount })
           )}
         </div>
 
@@ -69,7 +69,7 @@ export default function ListCard({ list, onDelete, onToggleActive }: ListCardPro
               className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100
                          hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400
                          transition-opacity focus:opacity-100"
-              title={list.active ? 'Deactivate list' : 'Activate list'}
+              title={list.active ? t('list.deactivateList') : t('list.activateList')}
             >
               {list.active ? (
                 <svg
@@ -110,7 +110,7 @@ export default function ListCard({ list, onDelete, onToggleActive }: ListCardPro
               className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100
                          hover:bg-red-100 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400
                          transition-opacity focus:opacity-100"
-              title="Delete list"
+              title={t('overview.deleteList')}
             >
               <svg
                 className="w-4 h-4"

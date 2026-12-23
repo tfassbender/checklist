@@ -61,7 +61,8 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 - `service/` - Business logic (AuthService, ListService, FileStorageService)
 - `model/` - Domain models (User, CheckList, CheckListItem)
 - `dto/` - Data Transfer Objects (all are Java records)
-- `security/` - JWT generation (JwtService)
+- `security/` - JWT generation (JwtService) and the check for revoked tokens (TokenVersionAugmentor)
+- `error/` - `ApiException` with an `ErrorCode`, turned into an `ErrorResponse` by `ApiExceptionMapper`
 
 **Key architectural patterns:**
 
@@ -77,9 +78,13 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 
 4. **JWT Authentication**:
    - JWT tokens contain the original username (with case preserved)
-   - Tokens include a "user" role and expire after 24 hours (configurable)
+   - Tokens include a "user" role
    - Protected endpoints use `@RolesAllowed("user")`
    - The username in SecurityContext matches the original case from registration
+
+   - Lifetime: 30 days for the web app, 365 days with `longLived` in the login/register request (Android app)
+   - `POST /api/auth/refresh` returns a fresh token of the same kind; the clients call it while they are used
+   - Every token contains the user's `tokenVersion`; `POST /api/auth/logout-all` raises it and thereby revokes all tokens
 
 5. **Resource isolation** - All list operations verify ownership by checking the username from `SecurityContext.getUserPrincipal().getName()` against the stored list owner.
 
@@ -92,13 +97,28 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 - `services/` - API clients (authService, listService)
 - `hooks/` - Custom React hooks
 - `types/` - TypeScript type definitions
+- `i18n/` - Texts in English and German (`en.json`, `de.json`) and the translation of server errors
 
 **Key patterns:**
 - Authentication state managed via AuthContext
-- API calls use JWT token from localStorage
+- API calls use JWT token from localStorage; a 401 for the current token logs out
 - Drag-and-drop reordering using @dnd-kit
 - Dark/light mode with system preference detection
 - Mobile-first responsive design with Tailwind CSS
+- Routes are handled in the browser; `SpaResource` in the backend serves `index.html` for every path that isn't below `/api` or a file
+- i18n with `react-i18next`: never hard-code visible texts, add every key to `en.json` and `de.json` (the build checks the keys). A new `ErrorCode` of the backend needs a text in both files (`ErrorCodeTranslationTest`)
+- `services/session.ts` stores the login and renews the token when it is older than a day
+
+### Android App
+
+`android/` is a separate Gradle build (Kotlin, Compose) and a second client of the same REST API, see
+`android/README.md`. So far only the project structure exists; the plan is in `doc/android-app-plan.md`.
+The version in `gradle.properties` is shared by server and app.
+
+### Changing data
+
+Every "load file, change it, save it" sequence must run inside `UserLocks.withLock()` (in `ListService` via
+`changeList()`), otherwise parallel requests overwrite each other's changes.
 
 ### API Design
 
@@ -106,7 +126,7 @@ All list/item endpoints require authentication via `Authorization: Bearer <token
 
 **REST conventions:**
 - Use Java records for all DTOs (request/response objects)
-- Error responses return `ErrorResponse(message, status)` record
+- Errors: throw `ApiException(ErrorCode, message)`; clients get `ErrorResponse(message, status, code)` and translate the `code`, so don't rename codes
 - List operations return full `CheckList` objects with items
 - GET `/api/lists` returns `CheckListSummary` records for performance
 
@@ -126,7 +146,7 @@ User
 
 **Backend** (`src/main/resources/application.properties`):
 - Server runs on port 4715
-- JWT signing key in `smallrye.jwt.sign.key` (base64-encoded)
+- JWT secret in `checklist.jwt.secret` (base64); only dev and test have a default, production needs `CHECKLIST_JWT_SECRET`
 - Data directory configurable via `checklist.data.dir` (default: `../../../data`)
 - CORS enabled for localhost:5173 (dev) and localhost:4715
 

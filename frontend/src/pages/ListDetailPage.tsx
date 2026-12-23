@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
   DndContext,
@@ -21,8 +22,10 @@ import EditableItem from '../components/EditableItem'
 import NotesSection from '../components/NotesSection'
 import ConfirmDialog from '../components/ConfirmDialog'
 import * as api from '../services/api'
+import { errorKey } from '../i18n/errors'
 
 export default function ListDetailPage() {
+  const { t } = useTranslation()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const {
@@ -43,7 +46,7 @@ export default function ListDetailPage() {
   const [editingItemId, setEditingItemId] = useState<string | null>(null)
   const [newItemText, setNewItemText] = useState('')
   const [isEditingName, setIsEditingName] = useState(false)
-  const [renameError, setRenameError] = useState<string | null>(null)
+  const [renameError, setRenameError] = useState<unknown>(null)
   const [showResetConfirm, setShowResetConfirm] = useState(false)
   const [showDeactivateConfirm, setShowDeactivateConfirm] = useState(false)
   const hasInitializedEditMode = useRef(false)
@@ -136,7 +139,7 @@ export default function ListDetailPage() {
       await updateList({ name })
       setIsEditingName(false)
     } catch (err) {
-      setRenameError(err instanceof Error ? err.message : 'Failed to update list name')
+      setRenameError(err)
     }
   }
 
@@ -181,15 +184,15 @@ export default function ListDetailPage() {
     )
   }
 
-  if (error || !list) {
+  if (error !== null || !list) {
     return (
       <div className="max-w-2xl mx-auto p-4">
         <div className="card p-6 text-center">
           <p className="text-red-600 dark:text-red-400 mb-4">
-            {error || 'List not found'}
+            {t(error !== null ? errorKey(error) : 'errors.LIST_NOT_FOUND')}
           </p>
           <button onClick={() => navigate('/')} className="btn btn-primary">
-            Back to Lists
+            {t('common.backToLists')}
           </button>
         </div>
       </div>
@@ -207,7 +210,7 @@ export default function ListDetailPage() {
         <button
           onClick={() => navigate('/')}
           className="btn-icon"
-          title="Back to lists"
+          title={t('common.backToLists')}
         >
           <svg
             className="w-6 h-6"
@@ -249,8 +252,8 @@ export default function ListDetailPage() {
                 setIsEditingName(false)
                 setRenameError(null)
               }}
-              placeholder="List name"
-              error={renameError}
+              placeholder={t('overview.listName')}
+              error={renameError !== null ? t(errorKey(renameError)) : null}
             />
           ) : (
             <button
@@ -263,15 +266,15 @@ export default function ListDetailPage() {
           )}
           <div className="text-sm text-gray-600 dark:text-gray-400">
             {totalCount === 0
-              ? 'No items'
-              : `${checkedCount}/${totalCount} completed`}
+              ? t('list.noItems')
+              : t('list.completed', { checked: checkedCount, total: totalCount })}
           </div>
         </div>
 
         <button
           onClick={() => setEditMode(!editMode)}
           className={`btn-icon ${editMode ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600' : ''}`}
-          title={editMode ? 'Exit edit mode' : 'Enter edit mode'}
+          title={editMode ? t('list.exitEditMode') : t('list.enterEditMode')}
         >
           <svg
             className="w-5 h-5"
@@ -311,7 +314,7 @@ export default function ListDetailPage() {
                     value={item.description}
                     onSave={description => handleEditItem(item.id, description)}
                     onCancel={() => setEditingItemId(null)}
-                    placeholder="Item description"
+                    placeholder={t('list.itemDescription')}
                   />
                 </div>
               ) : (
@@ -331,7 +334,7 @@ export default function ListDetailPage() {
         {list.items.length === 0 && (
           <div className="card p-8 text-center">
             <p className="text-gray-500 dark:text-gray-400">
-              No items yet. Add your first item below.
+              {t('list.noItemsYet')}
             </p>
           </div>
         )}
@@ -345,7 +348,7 @@ export default function ListDetailPage() {
             type="text"
             value={newItemText}
             onChange={e => setNewItemText(e.target.value)}
-            placeholder="Add new item..."
+            placeholder={t('list.addItemPlaceholder')}
             className="input flex-1"
             autoFocus
           />
@@ -354,7 +357,7 @@ export default function ListDetailPage() {
             disabled={!newItemText.trim()}
             className="btn btn-primary"
           >
-            Add
+            {t('common.add')}
           </button>
         </form>
       )}
@@ -368,7 +371,7 @@ export default function ListDetailPage() {
               <button
                 onClick={() => navigate('/')}
                 className="btn-icon"
-                title="Back to lists"
+                title={t('common.backToLists')}
               >
                 <svg
                   className="w-5 h-5"
@@ -397,7 +400,7 @@ export default function ListDetailPage() {
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
-                  All done!
+                  {t('list.allDone')}
                 </span>
               )}
             </div>
@@ -406,14 +409,14 @@ export default function ListDetailPage() {
                 onClick={handleToggleActive}
                 className="btn btn-secondary"
               >
-                {list?.active ? 'Deactivate' : 'Activate'}
+                {list?.active ? t('common.deactivate') : t('common.activate')}
               </button>
               <button
                 onClick={() => setShowResetConfirm(true)}
                 className="btn btn-secondary"
                 disabled={checkedCount === 0}
               >
-                Reset
+                {t('common.reset')}
               </button>
             </div>
           </div>
@@ -422,18 +425,18 @@ export default function ListDetailPage() {
 
       <ConfirmDialog
         isOpen={showResetConfirm}
-        title="Reset List"
-        message="This will uncheck all items in the list. Are you sure?"
-        confirmText="Reset"
+        title={t('list.resetList')}
+        message={t('list.resetMessage')}
+        confirmText={t('common.reset')}
         onConfirm={handleReset}
         onCancel={() => setShowResetConfirm(false)}
       />
 
       <ConfirmDialog
         isOpen={showDeactivateConfirm}
-        title="Deactivate List"
-        message={`Are you sure you want to deactivate "${list?.name}"? This will uncheck all items in the list.`}
-        confirmText="Deactivate"
+        title={t('list.deactivateList')}
+        message={t('list.deactivateMessage', { name: list.name })}
+        confirmText={t('common.deactivate')}
         onConfirm={handleDeactivate}
         onCancel={() => setShowDeactivateConfirm(false)}
       />

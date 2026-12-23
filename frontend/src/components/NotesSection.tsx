@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface NotesSectionProps {
   notes: string
@@ -6,6 +7,7 @@ interface NotesSectionProps {
 }
 
 export default function NotesSection({ notes, onSave }: NotesSectionProps) {
+  const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
   const [isExpanded, setIsExpanded] = useState(!!notes)
   const [text, setText] = useState(notes)
@@ -69,7 +71,7 @@ export default function NotesSection({ notes, onSave }: NotesSectionProps) {
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        Add notes
+        {t('notes.add')}
       </button>
     )
   }
@@ -92,7 +94,7 @@ export default function NotesSection({ notes, onSave }: NotesSectionProps) {
           >
             <polyline points="9 18 15 12 9 6" />
           </svg>
-          Notes
+          {t('notes.title')}
         </button>
 
         {isExpanded && !isEditing && (
@@ -100,7 +102,7 @@ export default function NotesSection({ notes, onSave }: NotesSectionProps) {
             onClick={() => setIsEditing(true)}
             className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700
                        text-gray-600 dark:text-gray-400"
-            title="Edit notes"
+            title={t('notes.edit')}
           >
             <svg
               className="w-4 h-4"
@@ -127,16 +129,16 @@ export default function NotesSection({ notes, onSave }: NotesSectionProps) {
                 value={text}
                 onChange={e => setText(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Add notes for this list..."
+                placeholder={t('notes.placeholder')}
                 className="input min-h-[100px] resize-y"
                 rows={4}
               />
               <div className="flex justify-end gap-2 mt-2">
                 <button onClick={handleCancel} className="btn btn-secondary text-sm">
-                  Cancel
+                  {t('common.cancel')}
                 </button>
                 <button onClick={handleSave} className="btn btn-primary text-sm">
-                  Save
+                  {t('common.save')}
                 </button>
               </div>
             </div>
@@ -144,7 +146,7 @@ export default function NotesSection({ notes, onSave }: NotesSectionProps) {
             <p className="text-gray-600 dark:text-gray-400 whitespace-pre-wrap">
               {notes || (
                 <span className="italic text-gray-400 dark:text-gray-500">
-                  No notes added
+                  {t('notes.none')}
                 </span>
               )}
             </p>

@@ -15,10 +15,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 @ApplicationScoped
 public class FileStorageService {
+
+    private static final Pattern USERNAME = Pattern.compile("[a-zA-Z0-9_]+");
+    private static final Pattern LIST_ID = Pattern.compile("[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}");
 
     @ConfigProperty(name = "checklist.data.dir", defaultValue = "data")
     String dataDir;
@@ -57,11 +61,20 @@ public class FileStorageService {
         return getListsDir(username).resolve(listId + ".json");
     }
 
+    /** The id comes from the URL and becomes a file name, so anything but a UUID could leave the user's directory. */
+    private static boolean isValidListId(String listId) {
+        return listId != null && LIST_ID.matcher(listId).matches();
+    }
+
+    static boolean isValidUsername(String username) {
+        return USERNAME.matcher(username).matches();
+    }
+
     private String sanitizeUsername(String username) {
         if (username == null || username.isEmpty()) {
             throw new IllegalArgumentException("Username cannot be empty");
         }
-        if (!username.matches("^[a-zA-Z0-9_]+$")) {
+        if (!isValidUsername(username)) {
             throw new IllegalArgumentException("Username can only contain letters, numbers, and underscores");
         }
         return username.toLowerCase();
@@ -75,7 +88,7 @@ public class FileStorageService {
         Path userDir = getUserDir(user.getUsername());
         Files.createDirectories(userDir);
         Files.createDirectories(getListsDir(user.getUsername()));
-        objectMapper.writeValue(getUserFile(user.getUsername()).toFile(), user);
+        AtomicFiles.write(getUserFile(user.getUsername()), objectMapper.writeValueAsBytes(user));
     }
 
     public Optional<User> loadUser(String username) {
@@ -91,12 +104,16 @@ public class FileStorageService {
     }
 
     public void saveList(String username, CheckList list) throws IOException {
-        Path listsDir = getListsDir(username);
-        Files.createDirectories(listsDir);
-        objectMapper.writeValue(getListFile(username, list.getId()).toFile(), list);
+        if (!isValidListId(list.getId())) {
+            throw new IllegalArgumentException("Invalid list id");
+        }
+        AtomicFiles.write(getListFile(username, list.getId()), objectMapper.writeValueAsBytes(list));
     }
 
     public Optional<CheckList> loadList(String username, String listId) {
+        if (!isValidListId(listId)) {
+            return Optional.empty();
+        }
         try {
             Path listFile = getListFile(username, listId);
             if (Files.exists(listFile)) {
@@ -134,6 +151,9 @@ public class FileStorageService {
     }
 
     public boolean deleteList(String username, String listId) {
+        if (!isValidListId(listId)) {
+            return false;
+        }
         try {
             Path listFile = getListFile(username, listId);
             return Files.deleteIfExists(listFile);

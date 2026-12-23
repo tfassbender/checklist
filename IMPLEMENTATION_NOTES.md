@@ -9,8 +9,8 @@
 - Benefits: Simple, no database setup, easy to backup/inspect
 
 ### JWT Authentication
-- Tokens valid for 24 hours
-- RSA keys generated on first startup if not present
+- Tokens valid for 30 days (web app) or 365 days (Android app), renewed by the clients while they are used
+- `tokenVersion` of the user in every token, so all tokens can be revoked ("log out on all devices")
 - Token stored in localStorage on frontend
 - All `/api/lists/**` endpoints require authentication
 
@@ -52,18 +52,17 @@
 - Hash stored in user.json
 
 ### JWT Security
-- Tokens signed with RSA private key
-- Public key used for verification
-- Keys should be securely managed in production
+- Tokens signed with HS256; the secret comes from the configuration (`CHECKLIST_JWT_SECRET`), not from the repo
+- Failed logins and registrations are rate-limited, registration can be closed
 
 ### File System Security
 - Username validated to prevent path traversal
 - Only alphanumeric characters and underscores allowed
-- List IDs are UUIDs (safe for filenames)
+- List IDs must be UUIDs (safe for filenames), anything else counts as not found
 
 ## Known Limitations
 
-1. **No concurrent access handling**: File operations are not atomic
+1. **One server process only**: The locks against lost updates (`UserLocks`) are in memory
 2. **No pagination**: All lists loaded at once
 3. **No sharing**: Lists are private to each user
 4. **No offline support**: Requires server connection
