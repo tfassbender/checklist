@@ -20,6 +20,28 @@ export function setAuthToken(token: string | null) {
   authToken = token
 }
 
+export function getAuthToken(): string | null {
+  return authToken
+}
+
+let onUnauthorized: () => void = () => {}
+
+/** Called when the server rejects the token (expired, or logged out on all devices). */
+export function setUnauthorizedHandler(handler: () => void) {
+  onUnauthorized = handler
+}
+
+/** An error response of the server. The code is translated for the user, see i18n/errors.ts. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code?: string
+  ) {
+    super(message)
+  }
+}
+
 async function fetchApi<T>(
   endpoint: string,
   options: RequestInit = {}
@@ -28,8 +50,9 @@ async function fetchApi<T>(
     'Content-Type': 'application/json',
   }
 
-  if (authToken) {
-    headers['Authorization'] = `Bearer ${authToken}`
+  const token = authToken
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
   }
 
   // Merge additional headers from options
@@ -45,9 +68,15 @@ async function fetchApi<T>(
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    const error = new Error(errorData.message || `HTTP error ${response.status}`)
-    ;(error as Error & { status: number }).status = response.status
-    throw error
+    // a late answer to a request with an old token must not end the current session
+    if (response.status === 401 && token && token === authToken) {
+      onUnauthorized()
+    }
+    throw new ApiError(
+      errorData.message || `HTTP error ${response.status}`,
+      response.status,
+      errorData.code
+    )
   }
 
   if (response.status === 204) {
@@ -70,6 +99,14 @@ export async function register(request: RegisterRequest): Promise<AuthResponse> 
     method: 'POST',
     body: JSON.stringify(request),
   })
+}
+
+export async function refreshToken(): Promise<AuthResponse> {
+  return fetchApi<AuthResponse>('/auth/refresh', { method: 'POST' })
+}
+
+export async function logoutAll(): Promise<void> {
+  return fetchApi<void>('/auth/logout-all', { method: 'POST' })
 }
 
 // List endpoints

@@ -1,28 +1,33 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
+import LanguageSwitch from '../components/LanguageSwitch'
+import { errorKey } from '../i18n/errors'
 
 type Tab = 'login' | 'register'
 
 export default function LoginPage() {
+  const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<Tab>('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  // the key, not the text, so a shown error changes with the language
+  const [error, setError] = useState<'login.fillAllFields' | ReturnType<typeof errorKey> | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
-  const { login, register } = useAuth()
+  const { login, register, sessionExpired } = useAuth()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
 
     if (!username.trim() || !password) {
-      setError('Please fill in all fields')
+      setError('login.fillAllFields')
       return
     }
 
-    if (password.length < 4) {
-      setError('Password must be at least 4 characters')
+    if (activeTab === 'register' && password.length < 4) {
+      setError('errors.PASSWORD_TOO_SHORT')
       return
     }
 
@@ -34,9 +39,7 @@ export default function LoginPage() {
         await register(username.trim(), password)
       }
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'An error occurred'
-      setError(errorMessage)
+      setError(errorKey(err))
     } finally {
       setIsLoading(false)
     }
@@ -69,7 +72,7 @@ export default function LoginPage() {
             Checklist
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Organize your tasks with ease
+            {t('login.subtitle')}
           </p>
         </div>
 
@@ -84,7 +87,7 @@ export default function LoginPage() {
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                 }`}
             >
-              Login
+              {t('login.login')}
             </button>
             <button
               onClick={() => switchTab('register')}
@@ -95,13 +98,19 @@ export default function LoginPage() {
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                 }`}
             >
-              Register
+              {t('login.register')}
             </button>
           </div>
 
+          {sessionExpired && !error && (
+            <div className="mb-4 p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm">
+              {t('login.sessionExpired')}
+            </div>
+          )}
+
           {error && (
             <div className="mb-4 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm">
-              {error}
+              {t(error)}
             </div>
           )}
 
@@ -111,7 +120,7 @@ export default function LoginPage() {
                 htmlFor="username"
                 className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
-                Username
+                {t('login.username')}
               </label>
               <input
                 id="username"
@@ -119,7 +128,7 @@ export default function LoginPage() {
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 className="input"
-                placeholder="Enter username"
+                placeholder={t('login.usernamePlaceholder')}
                 autoComplete="username"
                 autoCapitalize="none"
               />
@@ -130,7 +139,7 @@ export default function LoginPage() {
                 htmlFor="password"
                 className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
               >
-                Password
+                {t('login.password')}
               </label>
               <input
                 id="password"
@@ -138,7 +147,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 className="input"
-                placeholder="Enter password"
+                placeholder={t('login.passwordPlaceholder')}
                 autoComplete={activeTab === 'login' ? 'current-password' : 'new-password'}
               />
             </div>
@@ -166,15 +175,19 @@ export default function LoginPage() {
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                     />
                   </svg>
-                  {activeTab === 'login' ? 'Logging in...' : 'Creating account...'}
+                  {activeTab === 'login' ? t('login.loggingIn') : t('login.creatingAccount')}
                 </span>
               ) : activeTab === 'login' ? (
-                'Login'
+                t('login.login')
               ) : (
-                'Create Account'
+                t('login.createAccount')
               )}
             </button>
           </form>
+        </div>
+
+        <div className="mt-6">
+          <LanguageSwitch />
         </div>
       </div>
     </div>

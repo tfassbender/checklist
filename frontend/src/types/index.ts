@@ -64,8 +64,3 @@ export interface UpdateItemRequest {
 export interface ReorderItemsRequest {
   itemIds: string[];
 }
-
-export interface ApiError {
-  message: string;
-  status: number;
-}

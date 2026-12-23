@@ -18,6 +18,7 @@ A mobile-optimized web application for managing checklists with a Quarkus (Java)
 - Notes section for each list
 - Reset (uncheck all items) functionality
 - Dark/Light mode with system preference detection
+- English and German
 - Mobile-optimized UI with touch-friendly interactions
 
 ## Prerequisites
@@ -66,7 +67,7 @@ The server needs a secret that signs the login tokens. There is no default; with
 Generate it once and keep it (a new secret logs out everyone):
 
 ```bash
-openssl rand -base64 32
+openssl rand -hex 32
 ```
 
 Set it as an environment variable, then start the server:
@@ -82,7 +83,7 @@ These settings can be overridden the same way (e.g. `CHECKLIST_REGISTRATION_ENAB
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
-| `checklist.jwt.secret` | none | Signs the login tokens, at least 32 bytes as base64 |
+| `checklist.jwt.secret` | none | Signs the login tokens, at least 32 bytes, base64 or hex |
 | `checklist.registration.enabled` | `true` | Whether new accounts can be created |
 | `jwt.expiration.hours` | `720` | Login lifetime of the web app (30 days) |
 | `jwt.expiration.long-lived.hours` | `8760` | Login lifetime of the Android app (365 days) |
@@ -99,6 +100,8 @@ checklist/
 ├── src/main/java/          # Java backend code
 ├── src/main/resources/     # Backend resources & configs
 ├── frontend/               # React frontend
+├── android/                # Android app (separate Gradle build, in progress)
+├── doc/                    # Plans
 ├── data/                   # File-based storage (gitignored)
 └── build.gradle.kts        # Gradle build configuration
 ```

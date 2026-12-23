@@ -1,13 +1,15 @@
+import { useTranslation } from 'react-i18next'
 import { useTheme } from '../hooks/useTheme'
 
 export default function ThemeToggle() {
+  const { t } = useTranslation()
   const { theme, toggleTheme } = useTheme()
 
   return (
     <button
       onClick={toggleTheme}
       className="btn-icon text-gray-600 dark:text-gray-400"
-      title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+      title={theme === 'light' ? t('header.darkMode') : t('header.lightMode')}
     >
       {theme === 'light' ? (
         <svg

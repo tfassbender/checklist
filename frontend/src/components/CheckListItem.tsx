@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { CheckListItem as CheckListItemType } from '../types'
@@ -17,6 +18,7 @@ export default function CheckListItem({
   onEdit,
   onDelete,
 }: CheckListItemProps) {
+  const { t } = useTranslation()
   const {
     attributes,
     listeners,
@@ -46,7 +48,7 @@ export default function CheckListItem({
           {...listeners}
           className="touch-none p-1 cursor-grab active:cursor-grabbing
                      text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-          title="Drag to reorder"
+          title={t('list.dragToReorder')}
         >
           <svg
             className="w-5 h-5"
@@ -93,7 +95,7 @@ export default function CheckListItem({
             onClick={() => onEdit(item.id)}
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700
                        text-gray-600 dark:text-gray-400"
-            title="Edit item"
+            title={t('list.editItem')}
           >
             <svg
               className="w-4 h-4"
@@ -112,7 +114,7 @@ export default function CheckListItem({
             onClick={() => onDelete(item.id)}
             className="p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30
                        text-red-600 dark:text-red-400"
-            title="Delete item"
+            title={t('list.deleteItem')}
           >
             <svg
               className="w-4 h-4"

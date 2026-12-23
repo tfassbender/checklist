@@ -1,17 +1,20 @@
 import { useState, useContext } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLists } from '../hooks/useLists'
 import ListCard from '../components/ListCard'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { AuthContext } from '../context/AuthContext'
 import * as api from '../services/api'
+import { errorKey } from '../i18n/errors'
 
 export default function ListsOverviewPage() {
+  const { t } = useTranslation()
   const authContext = useContext(AuthContext)
   const username = authContext?.username || 'User'
   const { lists, isLoading, error, createList, deleteList, fetchLists } = useLists()
   const [isCreating, setIsCreating] = useState(false)
   const [newListName, setNewListName] = useState('')
-  const [createError, setCreateError] = useState<string | null>(null)
+  const [createError, setCreateError] = useState<unknown>(null)
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null)
   const [deactivateTarget, setDeactivateTarget] = useState<{ id: string; name: string } | null>(null)
   const [showSearch, setShowSearch] = useState(false)
@@ -39,35 +42,34 @@ export default function ListsOverviewPage() {
 
   // Generate status text
   const getStatusText = () => {
-    if (lists.length === 0) return 'Create your first checklist'
+    if (lists.length === 0) return t('overview.createFirst')
 
     const activeCount = activeLists.length
     const inactiveCount = inactiveLists.length
     const incompleteCount = incompleteActiveLists.length
 
-    const parts = []
+    const parts: string[] = []
 
     if (activeCount > 0) {
-      const activeText = `${activeCount} Active ${activeCount === 1 ? 'List' : 'Lists'}`
-      if (incompleteCount > 0) {
-        const incompleteText = incompleteCount === 1 ? '1 incomplete' : `${incompleteCount} incomplete`
-        parts.push(`${activeText} (${incompleteText})`)
-      } else {
-        parts.push(activeText)
-      }
+      const activeText = t('overview.activeCount', { count: activeCount })
+      parts.push(
+        incompleteCount > 0
+          ? `${activeText} ${t('overview.incompleteCount', { count: incompleteCount })}`
+          : activeText
+      )
     }
 
     if (inactiveCount > 0) {
-      parts.push(`${inactiveCount} Inactive ${inactiveCount === 1 ? 'List' : 'Lists'}`)
+      parts.push(t('overview.inactiveCount', { count: inactiveCount }))
     }
 
-    if (parts.length === 0) return 'No lists'
+    if (parts.length === 0) return t('overview.noLists')
 
-    const result = parts.join(' and ')
+    const result = parts.join(` ${t('overview.and')} `)
 
     // Add filter info if searching
     if (searchQuery.trim()) {
-      return `${result} (filtered from ${lists.length} total)`
+      return `${result} ${t('overview.filteredFrom', { count: lists.length })}`
     }
 
     return result
@@ -84,8 +86,7 @@ export default function ListsOverviewPage() {
       setNewListName('')
       setIsCreating(false)
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to create list'
-      setCreateError(message)
+      setCreateError(err)
     }
   }
 
@@ -141,9 +142,9 @@ export default function ListsOverviewPage() {
     return (
       <div className="max-w-4xl mx-auto p-4">
         <div className="card p-6 text-center">
-          <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>
+          <p className="text-red-600 dark:text-red-400 mb-4">{t(errorKey(error))}</p>
           <button onClick={fetchLists} className="btn btn-primary">
-            Try Again
+            {t('common.tryAgain')}
           </button>
         </div>
       </div>
@@ -155,7 +156,7 @@ export default function ListsOverviewPage() {
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-            {username.endsWith('s') ? `${username}'` : `${username}'s`} Lists
+            {t(username.endsWith('s') ? 'overview.titleEndingWithS' : 'overview.title', { name: username })}
           </h1>
           <button
             onClick={() => {
@@ -165,7 +166,7 @@ export default function ListsOverviewPage() {
               }
             }}
             className="btn-icon"
-            title={showSearch ? 'Hide search' : 'Search lists'}
+            title={showSearch ? t('overview.hideSearch') : t('overview.search')}
           >
             <svg
               className="w-5 h-5"
@@ -188,7 +189,7 @@ export default function ListsOverviewPage() {
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search lists..."
+              placeholder={t('overview.searchPlaceholder')}
               className="input w-full"
               autoFocus
             />
@@ -212,7 +213,7 @@ export default function ListsOverviewPage() {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            <span className="text-sm font-medium">All active lists completed</span>
+            <span className="text-sm font-medium">{t('overview.allCompleted')}</span>
           </div>
         )}
       </div>
@@ -220,16 +221,16 @@ export default function ListsOverviewPage() {
       {isCreating && (
         <div className="card p-4 mb-4">
           <form onSubmit={handleCreateList}>
-            {createError && (
+            {createError !== null && (
               <div className="mb-3 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm">
-                {createError}
+                {t(errorKey(createError))}
               </div>
             )}
             <input
               type="text"
               value={newListName}
               onChange={e => setNewListName(e.target.value)}
-              placeholder="List name"
+              placeholder={t('overview.listName')}
               className="input mb-3"
               autoFocus
             />
@@ -243,14 +244,14 @@ export default function ListsOverviewPage() {
                 }}
                 className="btn btn-secondary"
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={!newListName.trim()}
                 className="btn btn-primary"
               >
-                Create
+                {t('common.create')}
               </button>
             </div>
           </form>
@@ -272,13 +273,13 @@ export default function ListsOverviewPage() {
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
           <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
-            No lists yet
+            {t('overview.noListsYet')}
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-4">
-            Create your first checklist to get started
+            {t('overview.getStarted')}
           </p>
           <button onClick={() => setIsCreating(true)} className="btn btn-primary">
-            Create List
+            {t('overview.createList')}
           </button>
         </div>
       ) : filteredLists.length === 0 && searchQuery.trim() ? (
@@ -296,16 +297,16 @@ export default function ListsOverviewPage() {
             <path d="m21 21-4.35-4.35" />
           </svg>
           <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
-            No lists found
+            {t('overview.noListsFound')}
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-4">
-            No lists match "{searchQuery}"
+            {t('overview.noMatch', { query: searchQuery })}
           </p>
           <button
             onClick={() => setSearchQuery('')}
             className="btn btn-secondary"
           >
-            Clear Search
+            {t('overview.clearSearch')}
           </button>
         </div>
       ) : (
@@ -314,7 +315,7 @@ export default function ListsOverviewPage() {
           {activeLists.length > 0 && (
             <div className="mb-8">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-                Active Lists
+                {t('overview.activeLists')}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {activeLists.map(list => (
@@ -338,7 +339,7 @@ export default function ListsOverviewPage() {
           {inactiveLists.length > 0 && (
             <div>
               <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-                Inactive Lists
+                {t('overview.inactiveLists')}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {inactiveLists.map(list => (
@@ -366,7 +367,7 @@ export default function ListsOverviewPage() {
           className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-primary-600 text-white
                      shadow-lg hover:bg-primary-700 focus:outline-none focus:ring-2
                      focus:ring-primary-500 focus:ring-offset-2 flex items-center justify-center"
-          title="Create new list"
+          title={t('overview.createNewList')}
         >
           <svg
             className="w-6 h-6"
@@ -385,9 +386,9 @@ export default function ListsOverviewPage() {
 
       <ConfirmDialog
         isOpen={!!deleteTarget}
-        title="Delete List"
-        message={`Are you sure you want to delete "${deleteTarget?.name}"? This action cannot be undone.`}
-        confirmText="Delete"
+        title={t('overview.deleteList')}
+        message={t('overview.deleteMessage', { name: deleteTarget?.name ?? '' })}
+        confirmText={t('common.delete')}
         confirmVariant="danger"
         onConfirm={handleDeleteList}
         onCancel={() => setDeleteTarget(null)}
@@ -395,9 +396,9 @@ export default function ListsOverviewPage() {
 
       <ConfirmDialog
         isOpen={!!deactivateTarget}
-        title="Deactivate List"
-        message={`Are you sure you want to deactivate "${deactivateTarget?.name}"? This will uncheck all items in the list.`}
-        confirmText="Deactivate"
+        title={t('list.deactivateList')}
+        message={t('list.deactivateMessage', { name: deactivateTarget?.name ?? '' })}
+        confirmText={t('common.deactivate')}
         onConfirm={handleDeactivateList}
         onCancel={() => setDeactivateTarget(null)}
       />
