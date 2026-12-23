@@ -4,6 +4,15 @@
     <string name="app_name" translatable="false">Checklist</string>
 
     <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_create">Create</string>
+    <string name="common_add">Add</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_reset">Reset</string>
+    <string name="common_activate">Activate</string>
+    <string name="common_deactivate">Deactivate</string>
+    <string name="common_try_again">Try again</string>
+    <string name="common_back">Back to lists</string>
 
     <string name="setup_subtitle">Connect to your server</string>
     <string name="setup_address">Server address</string>
@@ -22,6 +31,72 @@
     <string name="login_logged_out_all">You were logged out on all devices.</string>
 
     <string name="account_logout">Log out</string>
+    <string name="account_title">Account</string>
+    <string name="account_logout_all">Log out on all devices</string>
+    <string name="account_logout_all_message">You will have to log in again on all your devices, including this one.</string>
+
+    <string name="overview_title">%1$s\'s Lists</string>
+    <string name="overview_title_ending_with_s">%1$s\' Lists</string>
+    <string name="overview_search">Search lists</string>
+    <string name="overview_hide_search">Hide search</string>
+    <plurals name="overview_active_count">
+        <item quantity="one">%1$d active list</item>
+        <item quantity="other">%1$d active lists</item>
+    </plurals>
+    <plurals name="overview_inactive_count">
+        <item quantity="one">%1$d inactive list</item>
+        <item quantity="other">%1$d inactive lists</item>
+    </plurals>
+    <!-- the active and the inactive lists, e.g. "2 active lists (1 incomplete) and 1 inactive list" -->
+    <string name="overview_and">%1$s and %2$s</string>
+    <string name="overview_incomplete_count">(%1$d incomplete)</string>
+    <string name="overview_filtered_from">(filtered from %1$d total)</string>
+    <string name="overview_all_completed">All active lists completed</string>
+    <string name="overview_list_name">List name</string>
+    <string name="overview_no_lists_yet">No lists yet</string>
+    <string name="overview_get_started">Create your first checklist to get started</string>
+    <string name="overview_create_list">Create list</string>
+    <string name="overview_no_lists_found">No lists found</string>
+    <string name="overview_no_match">No lists match “%1$s”</string>
+    <string name="overview_clear_search">Clear search</string>
+    <string name="overview_active_lists">Active lists</string>
+    <string name="overview_inactive_lists">Inactive lists</string>
+    <string name="overview_delete_list">Delete list</string>
+    <string name="overview_delete_message">Are you sure you want to delete “%1$s”? This action cannot be undone.</string>
+    <string name="overview_list_menu">Actions for %1$s</string>
+
+    <string name="list_inactive">Inactive</string>
+    <string name="list_no_items">No items</string>
+    <string name="list_done">%1$d/%2$d done</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="list_activate">Activate list</string>
+    <string name="list_deactivate">Deactivate list</string>
+    <string name="list_deactivate_message">Are you sure you want to deactivate “%1$s”? This will uncheck all items in the list.</string>
+    <string name="list_reset">Reset list</string>
+    <string name="list_reset_message">This will uncheck all items in the list. Are you sure?</string>
+    <string name="list_edit">Edit</string>
+    <string name="list_stop_editing">Stop editing</string>
+    <string name="list_rename">Rename list</string>
+    <string name="list_no_items_yet">No items yet. Add your first item below.</string>
+    <string name="list_nothing_to_do">No items yet. Tap the pencil to add some.</string>
+    <string name="list_new_item">New item</string>
+    <string name="list_all_done">All done!</string>
+    <string name="list_item_description">Description</string>
+    <string name="list_drag">Move %1$s</string>
+    <string name="list_move_up">Move up</string>
+    <string name="list_move_down">Move down</string>
+    <string name="list_edit_item">Edit item</string>
+    <string name="list_edit_item_named">Edit %1$s</string>
+    <string name="list_delete_item_named">Delete %1$s</string>
+
+    <string name="notes_title">Notes</string>
+    <string name="notes_add">Add notes</string>
+    <string name="notes_edit">Edit notes</string>
+    <string name="notes_show">Show notes</string>
+    <string name="notes_hide">Hide notes</string>
 
     <!-- error_<code in lower case>: the errors of the server (ErrorCode in the backend) -->
     <string name="error_unknown">Something went wrong. Please try again.</string>

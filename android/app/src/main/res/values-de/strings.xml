@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="common_cancel">Abbrechen</string>
+    <string name="common_save">Speichern</string>
+    <string name="common_create">Erstellen</string>
+    <string name="common_add">Hinzufügen</string>
+    <string name="common_delete">Löschen</string>
+    <string name="common_reset">Zurücksetzen</string>
+    <string name="common_activate">Aktivieren</string>
+    <string name="common_deactivate">Deaktivieren</string>
+    <string name="common_try_again">Erneut versuchen</string>
+    <string name="common_back">Zurück zu den Listen</string>
 
     <string name="setup_subtitle">Verbinde dich mit deinem Server</string>
     <string name="setup_address">Serveradresse</string>
@@ -19,6 +28,71 @@
     <string name="login_logged_out_all">Du wurdest auf allen Geräten abgemeldet.</string>
 
     <string name="account_logout">Abmelden</string>
+    <string name="account_title">Konto</string>
+    <string name="account_logout_all">Auf allen Geräten abmelden</string>
+    <string name="account_logout_all_message">Du musst dich danach auf allen deinen Geräten neu anmelden, auch auf diesem.</string>
+
+    <string name="overview_title">Listen von %1$s</string>
+    <string name="overview_title_ending_with_s">Listen von %1$s</string>
+    <string name="overview_search">Listen durchsuchen</string>
+    <string name="overview_hide_search">Suche ausblenden</string>
+    <plurals name="overview_active_count">
+        <item quantity="one">%1$d aktive Liste</item>
+        <item quantity="other">%1$d aktive Listen</item>
+    </plurals>
+    <plurals name="overview_inactive_count">
+        <item quantity="one">%1$d inaktive Liste</item>
+        <item quantity="other">%1$d inaktive Listen</item>
+    </plurals>
+    <string name="overview_and">%1$s und %2$s</string>
+    <string name="overview_incomplete_count">(%1$d unvollständig)</string>
+    <string name="overview_filtered_from">(gefiltert aus insgesamt %1$d)</string>
+    <string name="overview_all_completed">Alle aktiven Listen erledigt</string>
+    <string name="overview_list_name">Name der Liste</string>
+    <string name="overview_no_lists_yet">Noch keine Listen</string>
+    <string name="overview_get_started">Erstelle deine erste Checkliste, um loszulegen</string>
+    <string name="overview_create_list">Liste erstellen</string>
+    <string name="overview_no_lists_found">Keine Listen gefunden</string>
+    <string name="overview_no_match">Keine Liste passt zu „%1$s“</string>
+    <string name="overview_clear_search">Suche löschen</string>
+    <string name="overview_active_lists">Aktive Listen</string>
+    <string name="overview_inactive_lists">Inaktive Listen</string>
+    <string name="overview_delete_list">Liste löschen</string>
+    <string name="overview_delete_message">Möchtest du „%1$s“ wirklich löschen? Das kann nicht rückgängig gemacht werden.</string>
+    <string name="overview_list_menu">Aktionen für %1$s</string>
+
+    <string name="list_inactive">Inaktiv</string>
+    <string name="list_no_items">Keine Einträge</string>
+    <string name="list_done">%1$d/%2$d erledigt</string>
+    <plurals name="list_item_count">
+        <item quantity="one">%1$d Eintrag</item>
+        <item quantity="other">%1$d Einträge</item>
+    </plurals>
+    <string name="list_activate">Liste aktivieren</string>
+    <string name="list_deactivate">Liste deaktivieren</string>
+    <string name="list_deactivate_message">Möchtest du „%1$s“ wirklich deaktivieren? Dabei werden alle Häkchen in der Liste entfernt.</string>
+    <string name="list_reset">Liste zurücksetzen</string>
+    <string name="list_reset_message">Dabei werden alle Häkchen in der Liste entfernt. Bist du sicher?</string>
+    <string name="list_edit">Bearbeiten</string>
+    <string name="list_stop_editing">Bearbeiten beenden</string>
+    <string name="list_rename">Liste umbenennen</string>
+    <string name="list_no_items_yet">Noch keine Einträge. Füge unten den ersten hinzu.</string>
+    <string name="list_nothing_to_do">Noch keine Einträge. Tippe auf den Stift, um welche hinzuzufügen.</string>
+    <string name="list_new_item">Neuer Eintrag</string>
+    <string name="list_all_done">Alles erledigt!</string>
+    <string name="list_item_description">Beschreibung</string>
+    <string name="list_drag">%1$s verschieben</string>
+    <string name="list_move_up">Nach oben</string>
+    <string name="list_move_down">Nach unten</string>
+    <string name="list_edit_item">Eintrag bearbeiten</string>
+    <string name="list_edit_item_named">%1$s bearbeiten</string>
+    <string name="list_delete_item_named">%1$s löschen</string>
+
+    <string name="notes_title">Notizen</string>
+    <string name="notes_add">Notizen hinzufügen</string>
+    <string name="notes_edit">Notizen bearbeiten</string>
+    <string name="notes_show">Notizen anzeigen</string>
+    <string name="notes_hide">Notizen ausblenden</string>
 
     <string name="error_unknown">Etwas ist schiefgelaufen. Bitte versuche es erneut.</string>
     <string name="error_network">Der Server ist nicht erreichbar. Prüfe deine Verbindung.</string>

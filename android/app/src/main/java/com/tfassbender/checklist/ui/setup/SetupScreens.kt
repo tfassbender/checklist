@@ -85,13 +85,13 @@ fun LoadingScreen() {
 fun SetupScreen(state: SessionState.Setup, onConnect: (String) -> Unit, onCancel: () -> Unit) {
     var url by rememberSaveable { mutableStateOf(state.url) }
     CenteredForm(stringResource(R.string.setup_subtitle)) {
+        Message(state.error, MaterialTheme.colorScheme.error)
         OutlinedTextField(
             value = url, onValueChange = { url = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.setup_address)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { onConnect(url) }),
         )
-        Message(state.error, MaterialTheme.colorScheme.error)
         SubmitButton(stringResource(R.string.setup_connect), state.busy, enabled = url.isNotBlank()) { onConnect(url) }
         if (state.previous != null) {
             BackHandler(onBack = onCancel)
@@ -119,10 +119,12 @@ fun LoginScreen(state: SessionState.Login, account: SessionViewModel) {
 
     CenteredForm(stringResource(R.string.login_subtitle)) {
         PrimaryTabRow(selectedTabIndex = if (registering) 1 else 0, containerColor = Color.Transparent) {
-            Tab(!registering, { switchTo(false) }, enabled = !state.busy, text = { Text(stringResource(R.string.login_login)) })
-            Tab(registering, { switchTo(true) }, enabled = !state.busy, text = { Text(stringResource(R.string.login_register)) })
+            Tab(!registering, { switchTo(false) }, enabled = !state.busy, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant, text = { Text(stringResource(R.string.login_login)) })
+            Tab(registering, { switchTo(true) }, enabled = !state.busy, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant, text = { Text(stringResource(R.string.login_register)) })
         }
+        // above the fields: the keyboard covers what is below them
         Message(state.info, MaterialTheme.colorScheme.onSurfaceVariant)
+        Message(state.error, MaterialTheme.colorScheme.error)
         OutlinedTextField(
             value = username, onValueChange = { username = it }, singleLine = true,
             modifier = Modifier.fillMaxWidth().semantics { contentType = if (registering) ContentType.NewUsername else ContentType.Username },
@@ -137,7 +139,6 @@ fun LoginScreen(state: SessionState.Login, account: SessionViewModel) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { submit() }),
         )
-        Message(state.error, MaterialTheme.colorScheme.error)
         SubmitButton(
             stringResource(if (registering) R.string.login_create_account else R.string.login_login),
             state.busy, enabled = complete, onClick = ::submit,

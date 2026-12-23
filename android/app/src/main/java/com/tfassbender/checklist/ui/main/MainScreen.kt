@@ -1,21 +1,29 @@
 package com.tfassbender.checklist.ui.main
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.tfassbender.checklist.R
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import com.tfassbender.checklist.data.Session
 import com.tfassbender.checklist.ui.SessionViewModel
 
-/** The app after the login. The lists follow in phase 4 of the plan. */
+/** The app after the login: the overview, or one list over it. */
 @Composable
 fun MainScreen(session: Session, account: SessionViewModel) {
-    Column(Modifier.safeDrawingPadding()) {
-        Text(session.username)
-        TextButton(onClick = account::logout) { Text(stringResource(R.string.account_logout)) }
+    var openList by rememberSaveable { mutableStateOf<String?>(null) }
+    // keeps the search and the scroll position of the overview while a list is open
+    val screens = rememberSaveableStateHolder()
+
+    when (val id = openList) {
+        null -> screens.SaveableStateProvider("overview") {
+            OverviewScreen(session, account, onOpen = { openList = it })
+        }
+        else -> {
+            BackHandler { openList = null }
+            ListScreen(session, id, account, onBack = { openList = null })
+        }
     }
 }
