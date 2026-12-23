@@ -81,6 +81,9 @@ cd build/quarkus-app
 java -jar quarkus-run.jar
 ```
 
+Don't put the file into `config/` of the project itself: the tests and the dev server would use it, too. A copy of the
+server's file can be kept in `deploy/` (not in git).
+
 After changing the version, build with `./gradlew clean build`; otherwise the server may report the old one.
 
 ### Configuration

@@ -34,5 +34,5 @@ checklist.data.dir=../data
 #jwt.expiration.long-lived.hours=8760
 
 # The addresses of reverse proxies or tunnels, needed if one runs on another machine. Otherwise all users share one
-# limit for failed logins.
-#quarkus.http.proxy.trusted-proxies=127.0.0.1,0:0:0:0:0:0:0:1
+# limit for failed logins. Use IP addresses, IPv6 in brackets: host names are looked up in the DNS on every request.
+#quarkus.http.proxy.trusted-proxies=127.0.0.1,[::1]
