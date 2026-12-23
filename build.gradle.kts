@@ -27,7 +27,7 @@ dependencies {
 }
 
 group = "net.tfassbender"
-version = "1.0.0-SNAPSHOT"
+// the version is defined in gradle.properties
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21

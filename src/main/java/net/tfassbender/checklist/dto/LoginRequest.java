@@ -1,4 +1,5 @@
 package net.tfassbender.checklist.dto;
 
-public record LoginRequest(String username, String password) {
+/** @param longLived asks for a long-lived token (used by the Android app), optional */
+public record LoginRequest(String username, String password, boolean longLived) {
 }

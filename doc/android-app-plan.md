@@ -4,9 +4,9 @@ Reference project: `../todo_editor_quarkus` (the TODO organizer), which got its 
 
 **Approach:** a native Kotlin + Compose app in `android/`, as a separate Gradle build using the existing REST API. Online only, English and German. The backend gets long-lived app logins, error codes and some hardening.
 
-## Phase 1: Backend
+## Phase 1: Backend (done)
 - **Long-lived app login:** the app asks for a long-lived token at login/register (new optional request field) and gets a JWT valid for 365 days. The web app's token goes from 24 hours to 30 days (`jwt.expiration.hours=720`).
-- **Revoking logins:** tokens this long need an off switch, e.g. for a lost phone. Store `tokensValidAfter` per user, reject older tokens on every request, and add `POST /api/auth/logout-all`.
+- **Revoking logins:** tokens this long need an off switch, e.g. for a lost phone. Store a `tokenVersion` per user and in every token, reject tokens with an older version on every request, and add `POST /api/auth/logout-all`.
 - **Automatic renewal:** new `POST /api/auth/refresh` swaps a valid token for a fresh one with the same lifetime (30 or 365 days). Expired or revoked tokens are rejected, so "log out on all devices" still works.
 - **Signing key:** it is committed to git, so anyone with repo access can forge logins. Use a new key from external config; everyone logs in again once.
 - **Error codes:** add a `code` (e.g. `LIST_NAME_EXISTS`) to `ErrorResponse`, so both clients can translate errors. It also replaces the current status detection via `getMessage().contains("not found")`.

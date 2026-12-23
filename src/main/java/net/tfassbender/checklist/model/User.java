@@ -3,6 +3,8 @@ package net.tfassbender.checklist.model;
 public class User {
     private String username;
     private String passwordHash;
+    /** Part of every token; raising it makes all earlier tokens of this user invalid. */
+    private int tokenVersion;
 
     public User() {
     }
@@ -26,5 +28,13 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public int getTokenVersion() {
+        return tokenVersion;
+    }
+
+    public void setTokenVersion(int tokenVersion) {
+        this.tokenVersion = tokenVersion;
     }
 }

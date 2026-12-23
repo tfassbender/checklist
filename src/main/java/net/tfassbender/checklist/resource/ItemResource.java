@@ -7,7 +7,9 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
-import net.tfassbender.checklist.dto.*;
+import net.tfassbender.checklist.dto.CreateItemRequest;
+import net.tfassbender.checklist.dto.ReorderItemsRequest;
+import net.tfassbender.checklist.dto.UpdateItemRequest;
 import net.tfassbender.checklist.model.CheckList;
 import net.tfassbender.checklist.model.CheckListItem;
 import net.tfassbender.checklist.service.ListService;
@@ -30,60 +32,27 @@ public class ItemResource {
 
     @POST
     public Response addItem(@PathParam("listId") String listId, CreateItemRequest request) {
-        try {
-            CheckListItem item = listService.addItem(getUsername(), listId, request.description());
-            return Response.status(Response.Status.CREATED).entity(item).build();
-        } catch (ListService.ListException e) {
-            int status = e.getMessage().contains("not found") ? 404 : 400;
-            return Response.status(status)
-                    .entity(new ErrorResponse(e.getMessage(), status))
-                    .build();
-        }
+        CheckListItem item = listService.addItem(getUsername(), listId, request.description());
+        return Response.status(Response.Status.CREATED).entity(item).build();
     }
 
     @PUT
     @Path("/{itemId}")
-    public Response updateItem(@PathParam("listId") String listId,
-                               @PathParam("itemId") String itemId,
-                               UpdateItemRequest request) {
-        try {
-            CheckListItem item = listService.updateItem(
-                    getUsername(), listId, itemId,
-                    request.description(), request.checked());
-            return Response.ok(item).build();
-        } catch (ListService.ListException e) {
-            int status = e.getMessage().contains("not found") ? 404 : 400;
-            return Response.status(status)
-                    .entity(new ErrorResponse(e.getMessage(), status))
-                    .build();
-        }
+    public CheckListItem updateItem(@PathParam("listId") String listId,
+                                    @PathParam("itemId") String itemId,
+                                    UpdateItemRequest request) {
+        return listService.updateItem(getUsername(), listId, itemId, request.description(), request.checked());
     }
 
     @DELETE
     @Path("/{itemId}")
-    public Response deleteItem(@PathParam("listId") String listId,
-                               @PathParam("itemId") String itemId) {
-        try {
-            listService.deleteItem(getUsername(), listId, itemId);
-            return Response.noContent().build();
-        } catch (ListService.ListException e) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity(new ErrorResponse(e.getMessage(), 404))
-                    .build();
-        }
+    public void deleteItem(@PathParam("listId") String listId, @PathParam("itemId") String itemId) {
+        listService.deleteItem(getUsername(), listId, itemId);
     }
 
     @PUT
     @Path("/reorder")
-    public Response reorderItems(@PathParam("listId") String listId, ReorderItemsRequest request) {
-        try {
-            CheckList list = listService.reorderItems(getUsername(), listId, request.itemIds());
-            return Response.ok(list).build();
-        } catch (ListService.ListException e) {
-            int status = e.getMessage().contains("not found") ? 404 : 400;
-            return Response.status(status)
-                    .entity(new ErrorResponse(e.getMessage(), status))
-                    .build();
-        }
+    public CheckList reorderItems(@PathParam("listId") String listId, ReorderItemsRequest request) {
+        return listService.reorderItems(getUsername(), listId, request.itemIds());
     }
 }

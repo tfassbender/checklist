@@ -62,9 +62,35 @@ This will:
 
 ### Running the Production Build
 
+The server needs a secret that signs the login tokens. There is no default; without it the server doesn't start.
+Generate it once and keep it (a new secret logs out everyone):
+
 ```bash
+openssl rand -base64 32
+```
+
+Set it as an environment variable, then start the server:
+
+```bash
+export CHECKLIST_JWT_SECRET=<the generated secret>    # PowerShell: $env:CHECKLIST_JWT_SECRET = "<...>"
 java -jar build/quarkus-app/quarkus-run.jar
 ```
+
+### Configuration
+
+These settings can be overridden the same way (e.g. `CHECKLIST_REGISTRATION_ENABLED=false`):
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `checklist.jwt.secret` | none | Signs the login tokens, at least 32 bytes as base64 |
+| `checklist.registration.enabled` | `true` | Whether new accounts can be created |
+| `jwt.expiration.hours` | `720` | Login lifetime of the web app (30 days) |
+| `jwt.expiration.long-lived.hours` | `8760` | Login lifetime of the Android app (365 days) |
+| `checklist.rate-limit.*` | see `application.properties` | Limits for failed logins and registrations |
+
+The rate limits use the client's address. Behind a reverse proxy or tunnel it comes from the `X-Forwarded-For`
+header, which is only trusted from `localhost`. If the proxy runs on another machine, add its address to
+`quarkus.http.proxy.trusted-proxies`; otherwise all users share one limit.
 
 ## Project Structure
 
@@ -83,6 +109,9 @@ checklist/
 |--------|------|-------------|
 | POST | `/api/auth/register` | Create account |
 | POST | `/api/auth/login` | Login, returns JWT |
+| POST | `/api/auth/refresh` | Replace a valid token by a fresh one |
+| POST | `/api/auth/logout-all` | Make all tokens of the user invalid |
+| GET | `/api/version` | Application name and version (public) |
 | GET | `/api/lists` | Get all lists (summary) |
 | POST | `/api/lists` | Create new list |
 | GET | `/api/lists/{id}` | Get list with items |
