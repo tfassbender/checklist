@@ -2,5 +2,12 @@ package com.tfassbender.checklist
 
 import android.app.Application
 
-/** Will create the AppContainer (manual dependency injection), see android/README.md. */
-class ChecklistApp : Application()
+class ChecklistApp : Application() {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+    }
+}

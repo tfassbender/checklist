@@ -34,7 +34,7 @@ frontend/.vite/
 .claude/*.local.*
 
 # Application data
-data/
+/data/
 
 # Static resources (built from frontend)
 src/main/resources/META-INF/resources/

@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="placeholder_message">Die App ist noch nicht implementiert.</string>
+    <string name="common_cancel">Abbrechen</string>
+
+    <string name="setup_subtitle">Verbinde dich mit deinem Server</string>
+    <string name="setup_address">Serveradresse</string>
+    <string name="setup_connect">Verbinden</string>
+    <string name="setup_change_server">Server wechseln</string>
+    <string name="setup_invalid_address">Bitte gib die Adresse deines Servers ein, z. B. https://checklist.example.com</string>
+    <string name="setup_wrong_server">Unter dieser Adresse gibt es keinen Checklist-Server oder er ist zu alt für diese App.</string>
+
+    <string name="login_subtitle">Behalte deine Aufgaben im Blick</string>
+    <string name="login_login">Anmelden</string>
+    <string name="login_register">Registrieren</string>
+    <string name="login_create_account">Konto erstellen</string>
+    <string name="login_username">Benutzername</string>
+    <string name="login_password">Passwort</string>
+    <string name="login_session_expired">Du wurdest abgemeldet. Bitte melde dich erneut an.</string>
+    <string name="login_logged_out_all">Du wurdest auf allen Geräten abgemeldet.</string>
+
+    <string name="account_logout">Abmelden</string>
+
+    <string name="error_unknown">Etwas ist schiefgelaufen. Bitte versuche es erneut.</string>
+    <string name="error_network">Der Server ist nicht erreichbar. Prüfe deine Verbindung.</string>
+    <string name="error_insecure_connection">Die App verbindet sich nur mit Servern über https://.</string>
+    <string name="error_username_required">Bitte gib einen Benutzernamen ein</string>
+    <string name="error_username_invalid">Der Benutzername darf nur Buchstaben (ohne Umlaute), Zahlen und Unterstriche enthalten</string>
+    <string name="error_username_exists">Dieser Benutzername ist bereits vergeben</string>
+    <string name="error_password_too_short">Das Passwort muss mindestens 4 Zeichen lang sein</string>
+    <string name="error_invalid_credentials">Benutzername oder Passwort ist falsch</string>
+    <string name="error_registration_closed">Zurzeit können keine neuen Konten erstellt werden</string>
+    <string name="error_too_many_attempts">Zu viele Versuche. Bitte versuche es später erneut.</string>
+    <string name="error_list_not_found">Liste nicht gefunden</string>
+    <string name="error_list_name_required">Bitte gib einen Namen für die Liste ein</string>
+    <string name="error_list_name_exists">Eine Liste mit diesem Namen gibt es bereits</string>
+    <string name="error_item_not_found">Eintrag nicht gefunden</string>
+    <string name="error_item_description_required">Bitte gib eine Beschreibung ein</string>
+    <string name="error_storage_failed">Der Server konnte die Daten nicht speichern oder laden</string>
 </resources>

@@ -2,5 +2,42 @@
 <!-- English is the default; every text also needs a German version in values-de. -->
 <resources>
     <string name="app_name" translatable="false">Checklist</string>
-    <string name="placeholder_message">The app is not implemented yet.</string>
+
+    <string name="common_cancel">Cancel</string>
+
+    <string name="setup_subtitle">Connect to your server</string>
+    <string name="setup_address">Server address</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_change_server">Change server</string>
+    <string name="setup_invalid_address">Please enter the address of your server, e.g. https://checklist.example.com</string>
+    <string name="setup_wrong_server">There is no checklist server at this address, or it is too old for this app.</string>
+
+    <string name="login_subtitle">Organize your tasks with ease</string>
+    <string name="login_login">Log in</string>
+    <string name="login_register">Register</string>
+    <string name="login_create_account">Create account</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_session_expired">You were logged out. Please log in again.</string>
+    <string name="login_logged_out_all">You were logged out on all devices.</string>
+
+    <string name="account_logout">Log out</string>
+
+    <!-- error_<code in lower case>: the errors of the server (ErrorCode in the backend) -->
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_network">The server can\'t be reached. Check your connection.</string>
+    <string name="error_insecure_connection">The app only connects to servers with https://.</string>
+    <string name="error_username_required">Please enter a username</string>
+    <string name="error_username_invalid">The username can only contain letters, numbers and underscores</string>
+    <string name="error_username_exists">This username already exists</string>
+    <string name="error_password_too_short">The password must be at least 4 characters long</string>
+    <string name="error_invalid_credentials">Invalid username or password</string>
+    <string name="error_registration_closed">New accounts can\'t be created at the moment</string>
+    <string name="error_too_many_attempts">Too many attempts. Please try again later.</string>
+    <string name="error_list_not_found">List not found</string>
+    <string name="error_list_name_required">Please enter a list name</string>
+    <string name="error_list_name_exists">A list with this name already exists</string>
+    <string name="error_item_not_found">Item not found</string>
+    <string name="error_item_description_required">Please enter a description</string>
+    <string name="error_storage_failed">The server couldn\'t save or load the data</string>
 </resources>
