@@ -98,6 +98,19 @@ class SessionViewModel(
         }
     }
 
+    /** The server the app is connected to, null before the first connection. */
+    val serverUrl: String?
+        get() = when (val current = state) {
+            SessionState.Starting -> null
+            is SessionState.Setup -> current.previous?.serverUrl
+            is SessionState.Login -> current.serverUrl
+            is SessionState.Ready -> current.session.serverUrl
+        }
+
+    /** Null if the server can't be reached. */
+    suspend fun serverVersion(url: String): String? =
+        (ChecklistApi(url, httpClient) { null }.version() as? ApiResult.Success)?.value?.version
+
     fun changeServer() {
         val login = state as? SessionState.Login ?: return
         if (!login.busy) state = SessionState.Setup(login.serverUrl, previous = login.copy(error = null))

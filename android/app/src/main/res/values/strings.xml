@@ -31,17 +31,24 @@
     <string name="login_logged_out_all">You were logged out on all devices.</string>
 
     <string name="account_logout">Log out</string>
+    <string name="account_logout_message">Do you want to log out on this device? Your lists stay on the server.</string>
     <string name="account_title">Account</string>
     <string name="account_logout_all">Log out on all devices</string>
     <string name="account_logout_all_message">You will have to log in again on all your devices, including this one.</string>
 
     <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_like_device">Like the device</string>
     <string name="settings_light">Light</string>
     <string name="settings_dark">Dark</string>
     <string name="settings_language">Language</string>
-    <string name="settings_done">Done</string>
+    <string name="settings_about">About</string>
+    <string name="settings_app_version">App version</string>
+    <string name="settings_server_version">Server version</string>
+    <string name="settings_server_unreachable">Not reachable</string>
+    <string name="settings_developer">Developer</string>
+    <string name="settings_source_code">Source code on GitHub</string>
 
     <string name="overview_title">%1$s\'s Lists</string>
     <string name="overview_title_ending_with_s">%1$s\' Lists</string>
