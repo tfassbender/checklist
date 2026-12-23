@@ -1,0 +1,38 @@
+# Example configuration of the checklist server
+#
+# Copy this file to "application.properties" in the same folder (config/ next to quarkus-run.jar) and adapt it.
+# Start the server from the folder that contains quarkus-run.jar, otherwise this file isn't found.
+# Restart the server after every change. Never publish your own file: it contains the secret.
+
+
+# === Needed =============================================================================================
+
+# Signs the login tokens: whoever knows it can log in as any user. Generate it once with
+#   openssl rand -hex 32
+# and keep it for updates: a new secret logs out everyone. The server doesn't start without it.
+checklist.jwt.secret=
+
+# Where the accounts and lists are stored. Back it up regularly. A relative path starts at the folder the server
+# is started from. On Windows use "/", e.g. C:/Users/me/checklist-data
+checklist.data.dir=../data
+
+
+# === Optional ===========================================================================================
+# Remove the "#" in front of the settings you want to change. The values are the defaults.
+
+#quarkus.http.port=4715
+
+# Who can connect: 127.0.0.1 = only this computer (enough behind a reverse proxy or tunnel on the same machine),
+# 0.0.0.0 = every device in the network
+#quarkus.http.host=0.0.0.0
+
+# false: nobody can register anymore, existing users can still log in
+#checklist.registration.enabled=true
+
+# How long users can stay away before they have to log in again: web app (30 days), Android app (365 days)
+#jwt.expiration.hours=720
+#jwt.expiration.long-lived.hours=8760
+
+# The addresses of reverse proxies or tunnels, needed if one runs on another machine. Otherwise all users share one
+# limit for failed logins.
+#quarkus.http.proxy.trusted-proxies=127.0.0.1,0:0:0:0:0:0:0:1

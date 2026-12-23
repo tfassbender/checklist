@@ -149,7 +149,7 @@ User
 
 **Backend** (`src/main/resources/application.properties`):
 - Server runs on port 4715
-- JWT secret in `checklist.jwt.secret` (base64); only dev and test have a default, production needs `CHECKLIST_JWT_SECRET`
+- JWT secret in `checklist.jwt.secret` (base64); only dev and test have a default, production sets it in `config/application.properties` next to `quarkus-run.jar` (not in git, see `config/application.properties.example`)
 - Data directory configurable via `checklist.data.dir` (default: `../../../data`)
 - CORS enabled for localhost:5173 (dev) and localhost:4715
 

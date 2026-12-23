@@ -66,22 +66,27 @@ This will:
 ### Running the Production Build
 
 The server needs a secret that signs the login tokens. There is no default; without it the server doesn't start.
-Generate it once and keep it (a new secret logs out everyone):
+Copy `config/application.properties.example` to `build/quarkus-app/config/application.properties` (on a server:
+`config/` next to `quarkus-run.jar`), and set the secret and the data directory there. Generate the secret once and
+keep it (a new secret logs out everyone):
 
 ```bash
 openssl rand -hex 32
 ```
 
-Set it as an environment variable, then start the server:
+Then start the server from the folder that contains `quarkus-run.jar`, otherwise the file isn't found:
 
 ```bash
-export CHECKLIST_JWT_SECRET=<the generated secret>    # PowerShell: $env:CHECKLIST_JWT_SECRET = "<...>"
-java -jar build/quarkus-app/quarkus-run.jar
+cd build/quarkus-app
+java -jar quarkus-run.jar
 ```
+
+After changing the version, build with `./gradlew clean build`; otherwise the server may report the old one.
 
 ### Configuration
 
-These settings can be overridden the same way (e.g. `CHECKLIST_REGISTRATION_ENABLED=false`):
+These settings can be set in `config/application.properties`. Environment variables (e.g.
+`CHECKLIST_JWT_SECRET`) also work and win over the file:
 
 | Setting | Default | Meaning |
 |---------|---------|---------|

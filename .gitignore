@@ -36,6 +36,9 @@ frontend/.vite/
 # Application data
 /data/
 
+# Local configuration with the secret, see application.properties.example
+/config/application.properties
+
 # Static resources (built from frontend)
 src/main/resources/META-INF/resources/
 
