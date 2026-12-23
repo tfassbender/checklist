@@ -97,13 +97,22 @@ The project uses JUnit 5 and REST Assured for integration tests. Tests automatic
 - `services/` - API clients (authService, listService)
 - `hooks/` - Custom React hooks
 - `types/` - TypeScript type definitions
+- `i18n/` - Texts in English and German (`en.json`, `de.json`) and the translation of server errors
 
 **Key patterns:**
 - Authentication state managed via AuthContext
-- API calls use JWT token from localStorage
+- API calls use JWT token from localStorage; a 401 for the current token logs out
 - Drag-and-drop reordering using @dnd-kit
 - Dark/light mode with system preference detection
 - Mobile-first responsive design with Tailwind CSS
+- i18n with `react-i18next`: never hard-code visible texts, add every key to `en.json` and `de.json` (the build checks the keys). A new `ErrorCode` of the backend needs a text in both files (`ErrorCodeTranslationTest`)
+- `services/session.ts` stores the login and renews the token when it is older than a day
+
+### Android App
+
+`android/` is a separate Gradle build (Kotlin, Compose) and a second client of the same REST API, see
+`android/README.md`. So far only the project structure exists; the plan is in `doc/android-app-plan.md`.
+The version in `gradle.properties` is shared by server and app.
 
 ### Changing data
 

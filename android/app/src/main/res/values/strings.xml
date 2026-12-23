@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is the default; every text also needs a German version in values-de. -->
+<resources>
+    <string name="app_name" translatable="false">Checklist</string>
+    <string name="placeholder_message">The app is not implemented yet.</string>
+</resources>

@@ -17,14 +17,15 @@ Reference project: `../todo_editor_quarkus` (the TODO organizer), which got its 
 - **New `GET /api/version`** (public), so the app can check the server address. Server and app share the version in `gradle.properties`.
 - **Tests:** token lifetimes, renewal and revocation, error codes, parallel item updates, rate limits, invalid IDs.
 
-## Phase 2: Web frontend (i18n and login)
+## Phase 2: Web frontend (i18n and login) (done)
 - **Token renewal:** on start and when the tab becomes visible, renew the token if it is older than a day. A network error keeps the current token; a 401 shows the login.
 - Use `react-i18next` with `en.json` and `de.json`; move all visible texts there, including plurals and dialogs.
-- Follow the browser language, fall back to English; a switch in the header saves the choice in `localStorage`.
-- Translate server errors by `code`. Add "Log out on all devices" to the header.
+- Follow the browser language, fall back to English; a switch in the account menu (header) and on the login page saves the choice in `localStorage`.
+- Translate server errors by `code`. Add "Log out on all devices" to the account menu.
 
 ## Phase 3: App foundation
-- Copy from the reference: Gradle setup, release signing, HTTPS-only release config, `TokenCipher` (token encrypted via the Android Keystore), `ApiResult`, manual DI.
+- Done: the project structure in `android/` (Gradle setup, release signing, HTTPS-only release config, icon, `strings.xml` in both languages) with a placeholder screen.
+- Copy from the reference: `TokenCipher` (token encrypted via the Android Keystore), `ApiResult`, manual DI.
 - Adapt `SessionStore` and `SessionViewModel`: server address → login/register → ready. The login survives restarts, and the token is renewed on start and resume by the same rules as in the web app; only a 401 returns to the login.
 - Write `ChecklistApi` (OkHttp + kotlinx.serialization), tested with MockWebServer.
 - **i18n from the start:** `values/strings.xml` (English) and `values-de/strings.xml`, following the device language; Android 13+ also offers a language setting per app. The reference has hard-coded English texts, so those are replaced when copying.
